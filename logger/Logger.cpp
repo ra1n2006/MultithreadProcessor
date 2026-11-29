@@ -5,10 +5,12 @@
 #include <sstream>
 #include <stdexcept>
 #include <ctime>
+#include <filesystem>
 
 using namespace std;
 
 Logger::Logger() {
+    filesystem::create_directories("logs");
     logFile.open("logs/application.log", ios::app);
     if (!logFile.is_open()) {
         throw runtime_error("Failed to open log file");
