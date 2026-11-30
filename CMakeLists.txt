@@ -8,4 +8,6 @@ add_executable(untitled20 main.cpp
         thread/ThreadManager.cpp
         thread/ThreadManager.h
         config/SubstringSearch.h
+        logger/Logger.cpp
+        logger/Logger.h
 )
