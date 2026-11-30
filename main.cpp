@@ -1,13 +1,8 @@
 #include <iostream>
 #include <vector>
-#include <mutex>
 #include "thread/ThreadManager.h"
-#include "config/SubstringSearch.h"
 
-std::mutex m;
-
-int main()
-{
+int main() {
     std::vector<std::string> data = {
         "Hello world",
         "C++ programming",
@@ -19,10 +14,8 @@ int main()
 
     ThreadManager manager(data);
 
-    manager.Fork(searchSubstring);
+    manager.Fork(substr);
     manager.Join();
 
     std::cout << "All threads finished\n";
 }
-
-

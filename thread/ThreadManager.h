@@ -1,20 +1,23 @@
-#include <vector>
-#include <string>
-#include <thread>
-#include <functional>
 #ifndef UNTITLED20_THREADMANAGER_H
 #define UNTITLED20_THREADMANAGER_H
 
+#include <vector>
+#include <string>
+#include <thread>
+#include <mutex>
 
 class ThreadManager {
     int threadCount();
+
     int threadsNum;
     std::vector<std::thread> threads;
+
     std::vector<std::string>& data;
-    std::vector<std::vector<int>> results;
+    std::vector<int> results;
+
+    std::mutex result_mutex;
 
 public:
-
     ThreadManager(std::vector<std::string>& data);
 
     void worker(int begin, int end, const std::string& substring);
@@ -25,6 +28,5 @@ public:
 
     void Join();
 };
-
 
 #endif

@@ -3,7 +3,8 @@
 #include <vector>
 #include <iostream>
 #include <functional>
-
+#include <mutex>
+#include "../config/SubstringSearch.h"
 
 /**
  * конструктор класса. Инициализирует массив данных
@@ -21,8 +22,7 @@ ThreadManager::ThreadManager(std::vector<std::string>& data)
  * @return количество потоков к созданию
  */
 int ThreadManager::threadCount() {
-    int count =
-        std::thread::hardware_concurrency();
+    int count = std::thread::hardware_concurrency();
 
     if (count == 0)
     {
@@ -71,17 +71,27 @@ void ThreadManager::worker(
  * Создает и запускает нужное количество потоков с конкретной функцией
  * @param function функция, которая будет выполняться в потоках
  */
-void ThreadManager::Fork(std::function<std::vector<int>(std::vector<std::string>, std::string)> function) {
+void ThreadManager::Fork(const std::string& substring) {
+    if (threadsNum == 0) {
+        return;
+    }
+
     int coverage = data.size() / threadsNum;
 
     for (int i = 0; i < threadsNum; i++) {
         int addt = 0;
-        if (i == threadsNum - 1)
-            addt = data.size() % threadsNum;
 
-        threads.emplace_back(function,
+        if (i == threadsNum - 1) {
+            addt = data.size() % threadsNum;
+        }
+
+        threads.emplace_back(
+            &ThreadManager::worker,
+            this,
             i * coverage,
-            (i + 1) * coverage + addt);
+            (i + 1) * coverage + addt,
+            substring
+        );
     }
 }
 
@@ -94,4 +104,3 @@ void ThreadManager::Join() {
         t.join();
     }
 }
-
