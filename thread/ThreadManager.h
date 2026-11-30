@@ -17,7 +17,12 @@ public:
 
     ThreadManager(std::vector<std::string>& data);
 
-    void Fork(std::function<std::vector<int>(std::vector<std::string>, std::string)> function);
+    void worker(int begin, int end, const std::string& substring);
+
+    void write(const std::vector<int>& indexes, int begin);
+
+    void Fork(const std::string& substring);
+
     void Join();
 };
 
