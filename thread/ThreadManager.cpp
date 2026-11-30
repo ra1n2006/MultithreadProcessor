@@ -37,6 +37,37 @@ int ThreadManager::threadCount() {
 }
 
 /**
+ * Добавляет найденные индексы в общий массив.
+ */
+void ThreadManager::write(const std::vector<int>& indexes, int begin) {
+    std::lock_guard<std::mutex> lock(result_mutex);
+
+    for (int index : indexes) {
+        results.push_back(index + begin);
+    }
+}
+
+/**
+ * Ищет подстроку в выделенном диапазоне массива.
+ */
+void ThreadManager::worker(
+    int begin,
+    int end,
+    const std::string& substring
+) {
+    std::vector<std::string> part(
+        data.begin() + begin,
+        data.begin() + end
+    );
+
+    std::vector<int> indexes = searchSubstring(part, substring);
+
+    if (!indexes.empty()) {
+        write(indexes, begin);
+    }
+}
+
+/**
  * Создает и запускает нужное количество потоков с конкретной функцией
  * @param function функция, которая будет выполняться в потоках
  */
