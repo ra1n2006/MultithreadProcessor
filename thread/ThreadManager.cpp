@@ -4,6 +4,7 @@
 #include <iostream>
 #include <functional>
 #include <mutex>
+#include <chrono>
 #include "../config/SubstringSearch.h"
 
 /**
@@ -55,6 +56,10 @@ void ThreadManager::worker(
     int end,
     const std::string& substring
 ) {
+    auto startTime = std::chrono::steady_clock::now();
+
+    logger.logThreadStart(std::this_thread::get_id());
+
     std::vector<std::string> part(
         data.begin() + begin,
         data.begin() + end
@@ -65,6 +70,12 @@ void ThreadManager::worker(
     if (!indexes.empty()) {
         write(indexes, begin);
     }
+
+    auto finishTime = std::chrono::steady_clock::now();
+
+    double executionTime = std::chrono::duration<double>(finishTime - startTime).count();
+
+    logger.logThreadFinish(std::this_thread::get_id(), executionTime, indexes.size());
 }
 
 /**

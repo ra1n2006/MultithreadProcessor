@@ -5,6 +5,7 @@
 #include <string>
 #include <thread>
 #include <mutex>
+#include "../logger/Logger.h"
 
 class ThreadManager {
     int threadCount();
@@ -16,6 +17,8 @@ class ThreadManager {
     std::vector<int> results;
 
     std::mutex result_mutex;
+
+    Logger logger;
 
 public:
     ThreadManager(std::vector<std::string>& data);
