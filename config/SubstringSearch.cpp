@@ -12,9 +12,9 @@ std::vector<int> searchSubstring(
     std::vector<int> result;
 
     for (int i = begin; i < end; i++) {
-        const char* text = data.buffer.c_str() + data.offsets[i]; // начало строки i
+        const char* text = data.buffer.c_str() + data.offsets[i];
 
-        if (strstr(text, s.c_str()) != nullptr) {  // нашли подстроку
+        if (strstr(text, s.c_str()) != nullptr) {
             result.push_back(i - begin);
         }
     }

@@ -5,6 +5,7 @@
 
 #include "config/LineStorage.h"
 #include "thread/ThreadManager.h"
+#include "benchmark/Benchmark.h"
 
 
 bool generateFile(const std::string& path, int linesCount, int minLen, int maxLen)
@@ -83,10 +84,36 @@ int main()
         return 1;
     }
 
+    std::cout << "\nВыберите режим:\n";
+    std::cout << "1 - поиск\n";
+    std::cout << "2 - бенчмарк\n";
+
+    int mode;
+    std::cin >> mode;
+    std::cin.ignore();
+
+    if (mode != 1 && mode != 2)
+    {
+        std::cerr << "Неверный выбор\n";
+        return 1;
+    }
+
     std::string substring;
 
     std::cout << "Введите подстроку для поиска: ";
     std::getline(std::cin, substring);
+
+    if (substring.empty())
+    {
+        std::cerr << "Подстрока не может быть пустой\n";
+        return 1;
+    }
+
+    if (mode == 2)
+    {
+        runBenchmark(path, substring);
+        return 0;
+    }
 
     if (substring.empty())
     {

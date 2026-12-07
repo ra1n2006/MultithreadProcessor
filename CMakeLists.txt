@@ -9,4 +9,6 @@ add_executable(untitled20
         thread/ThreadManager.cpp
         logger/Logger.cpp
         config/LineStorage.h
+        benchmark/Benchmark.cpp
+        benchmark/Benchmark.h
 )
