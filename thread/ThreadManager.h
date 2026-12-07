@@ -6,6 +6,7 @@
 #include <thread>
 #include <mutex>
 #include "../logger/Logger.h"
+#include "../config/LineStorage.h"
 
 class ThreadManager {
     int threadCount();
@@ -13,7 +14,7 @@ class ThreadManager {
     int threadsNum;
     std::vector<std::thread> threads;
 
-    std::vector<std::string>& data;
+    LineStorage& data;
     std::vector<int> results;
 
     std::mutex result_mutex;
@@ -21,7 +22,7 @@ class ThreadManager {
     Logger logger;
 
 public:
-    ThreadManager(std::vector<std::string>& data);
+    ThreadManager(LineStorage& data);
 
     void worker(int begin, int end, const std::string& substring);
 
@@ -30,6 +31,8 @@ public:
     void Fork(const std::string& substring);
 
     void Join();
+
+    void printRes();
 };
 
 #endif

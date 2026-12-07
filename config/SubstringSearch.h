@@ -1,10 +1,11 @@
+#pragma once
 #include <vector>
 #include <string>
+#include "LineStorage.h"
 
-#ifndef UNTITLED20_SUBSTRINGSEARCH_H
-#define UNTITLED20_SUBSTRINGSEARCH_H
-
-std::vector<int> searchSubstring(const std::vector<std::string>& data,
-    const std::string& s);
-
-#endif //UNTITLED20_SUBSTRINGSEARCH_H
+std::vector<int> searchSubstring(
+    const LineStorage& data,
+    int begin,
+    int end,
+    const std::string& s
+);

@@ -12,7 +12,7 @@
  * и количество создаваемых потоков
  * @param data указатель на массив строковых данных
  */
-ThreadManager::ThreadManager(std::vector<std::string>& data)
+ThreadManager::ThreadManager(LineStorage& data)
     : data(data) {
     threadsNum = threadCount();
 };
@@ -51,6 +51,7 @@ void ThreadManager::write(const std::vector<int>& indexes, int begin) {
 /**
  * Ищет подстроку в выделенном диапазоне массива.
  */
+
 void ThreadManager::worker(
     int begin,
     int end,
@@ -60,12 +61,12 @@ void ThreadManager::worker(
 
     logger.logThreadStart(std::this_thread::get_id());
 
-    std::vector<std::string> part(
-        data.begin() + begin,
-        data.begin() + end
+    std::vector<int> indexes = searchSubstring(
+        data,
+        begin,
+        end,
+        substring
     );
-
-    std::vector<int> indexes = searchSubstring(part, substring);
 
     if (!indexes.empty()) {
         write(indexes, begin);
@@ -73,10 +74,18 @@ void ThreadManager::worker(
 
     auto finishTime = std::chrono::steady_clock::now();
 
-    double executionTime = std::chrono::duration<double>(finishTime - startTime).count();
+    double executionTime =
+        std::chrono::duration<double>(
+            finishTime - startTime
+        ).count();
 
-    logger.logThreadFinish(std::this_thread::get_id(), executionTime, indexes.size());
+    logger.logThreadFinish(
+        std::this_thread::get_id(),
+        executionTime,
+        indexes.size()
+    );
 }
+
 
 /**
  * Создает и запускает нужное количество потоков с конкретной функцией
@@ -113,5 +122,12 @@ void ThreadManager::Join() {
     for (auto& t : threads)
     {
         t.join();
+    }
+}
+
+void ThreadManager::printRes() {
+    for (int i : results) {
+        const char* text = data.buffer.c_str() + data.offsets[i];
+        std::cout << i << ": " << text << std::endl;
     }
 }
