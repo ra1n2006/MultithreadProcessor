@@ -40,11 +40,11 @@ int ThreadManager::threadCount() {
 /**
  * Добавляет найденные индексы в общий массив.
  */
-void ThreadManager::write(const std::vector<int>& indexes, int begin) {
+void ThreadManager::write(const std::vector<int>& indexes) {
     std::lock_guard<std::mutex> lock(result_mutex);
 
     for (int index : indexes) {
-        results.push_back(index + begin);
+        results.push_back(index);
     }
 }
 
@@ -69,7 +69,7 @@ void ThreadManager::worker(
     );
 
     if (!indexes.empty()) {
-        write(indexes, begin);
+        write(indexes);
     }
 
     auto finishTime = std::chrono::steady_clock::now();

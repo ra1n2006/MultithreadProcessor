@@ -37,6 +37,20 @@ bool generateFile(const std::string& path, int linesCount, int minLen, int maxLe
     return true;
 }
 
+
+std::string cleanPath(std::string path)
+{
+
+    if (path.size() >= 2 &&
+        ((path.front() == '"' && path.back() == '"') ||
+         (path.front() == '\'' && path.back() == '\'')))
+    {
+        path = path.substr(1, path.size() - 2);
+    }
+
+    return path;
+}
+
 int main()
 {
     std::string path;
@@ -47,11 +61,13 @@ int main()
 
     int choice;
     std::cin >> choice;
+    std::cin.ignore();
 
     if (choice == 1)
     {
         std::cout << "Введите путь: ";
         std::getline(std::cin, path);
+        path = cleanPath(path);
     }
     else if (choice == 2)
     {

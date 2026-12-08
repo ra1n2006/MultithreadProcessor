@@ -26,7 +26,7 @@ public:
 
     void worker(int begin, int end, const std::string& substring);
 
-    void write(const std::vector<int>& indexes, int begin);
+    void write(const std::vector<int>& indexes);
 
     void Fork(const std::string& substring);
 

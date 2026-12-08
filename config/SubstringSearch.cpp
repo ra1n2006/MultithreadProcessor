@@ -15,7 +15,7 @@ std::vector<int> searchSubstring(
         const char* text = data.buffer.c_str() + data.offsets[i];
 
         if (strstr(text, s.c_str()) != nullptr) {
-            result.push_back(i - begin);
+            result.push_back(i);
         }
     }
 
