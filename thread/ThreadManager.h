@@ -33,6 +33,8 @@ public:
     void Join();
 
     void printRes();
+
+    std::vector<int> getRes();
 };
 
 #endif

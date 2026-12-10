@@ -41,6 +41,6 @@ void runBenchmark(const std::string& path, const std::string& substring)
     double time2 = std::chrono::duration<double>(end2 - start2).count();
 
     std::cout << "Один поток: " << time1 << " найдено " << single.size() << std::endl;
-    std::cout << "Много потоков: " << time2 << std::endl;
+    std::cout << "Много потоков: " << time2 << "найдено " << manager.getRes().size() << std::endl;
     std::cout << "Ускорение" << time1 / time2 << std::endl;
 }

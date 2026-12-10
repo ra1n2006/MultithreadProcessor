@@ -130,5 +130,9 @@ void ThreadManager::printRes() {
         const char* text = data.buffer.c_str() + data.offsets[i];
         std::cout << i << ": " << text << std::endl;
     }
-    std::cout << "найдено" << results.size() << std::endl;
+    std::cout << "Найдено: " << results.size() << std::endl;
+}
+
+std::vector<int> ThreadManager::getRes() {
+    return results;
 }
